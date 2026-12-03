@@ -151,19 +151,18 @@ ln -s ~/dotfiles/.config/opencode/skills ~/.config/opencode/skills
 echo ".------------------------------------------------."
 echo "|                  Config omp                     |"
 echo "'------------------------------------------------'"
-# omp managed-skills are synced per-skill: content lives in dotfiles, the
-# runtime dir holds symlinks. Add one ln -sfn line per synced skill.
+# omp managed-skills are synced per-skill: content lives in
+# ~/dotfiles/.agents/skills, the runtime dir holds symlinks.
+# Add one ln -sfn line per synced skill.
 mkdir -p ~/.omp/agent/managed-skills
-ln -sfn ~/dotfiles/.config/omp/agent/managed-skills/searching-with-agy ~/.omp/agent/managed-skills/searching-with-agy
-ln -sfn ~/dotfiles/.config/omp/agent/managed-skills/syncing-skills-to-dotfiles ~/.omp/agent/managed-skills/syncing-skills-to-dotfiles
+ln -sfn ~/dotfiles/.agents/skills/searching-with-agy ~/.omp/agent/managed-skills/searching-with-agy
+ln -sfn ~/dotfiles/.agents/skills/syncing-skills-to-dotfiles ~/.omp/agent/managed-skills/syncing-skills-to-dotfiles
 
 echo ".------------------------------------------------."
 echo "|              Global agent skills                |"
 echo "'------------------------------------------------'"
 # Cross-runtime skills dir (~/.agents/skills — read by Codex, Copilot CLI,
-# Gemini CLI). Content lives in dotfiles; per-skill symlinks here.
-mkdir -p ~/.agents/skills
-ln -sfn ~/dotfiles/.config/omp/agent/managed-skills/searching-with-agy ~/.agents/skills/searching-with-agy
-ln -sfn ~/dotfiles/.config/omp/agent/managed-skills/syncing-skills-to-dotfiles ~/.agents/skills/syncing-skills-to-dotfiles
-ln -sfn ~/dotfiles/.pi/agent/skills/guided-learning ~/.agents/skills/guided-learning
-ln -sfn ~/dotfiles/.agents/skills/movie-dialogue-decoder ~/.agents/skills/movie-dialogue-decoder
+# Gemini CLI). Whole-dir symlink; ALL skill content lives in
+# ~/dotfiles/.agents/skills. omp managed-skills link per-skill into it.
+rm -rf ~/.agents/skills
+ln -s ~/dotfiles/.agents/skills ~/.agents/skills
