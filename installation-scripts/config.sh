@@ -147,3 +147,11 @@ rm -rf ~/.config/opencode/skills
 ln -s ~/dotfiles/.config/opencode/opencode.jsonc ~/.config/opencode/opencode.jsonc
 ln -s ~/dotfiles/.config/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
 ln -s ~/dotfiles/.config/opencode/skills ~/.config/opencode/skills
+
+echo ".------------------------------------------------."
+echo "|                  Config omp                     |"
+echo "'------------------------------------------------'"
+# omp managed-skills are synced per-skill: content lives in dotfiles, the
+# runtime dir holds symlinks. Add one ln -sfn line per synced skill.
+mkdir -p ~/.omp/agent/managed-skills
+ln -sfn ~/dotfiles/.config/omp/agent/managed-skills/searching-with-agy ~/.omp/agent/managed-skills/searching-with-agy
