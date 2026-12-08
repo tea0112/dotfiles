@@ -166,3 +166,11 @@ echo "'------------------------------------------------'"
 # ~/dotfiles/.agents/skills. omp managed-skills link per-skill into it.
 rm -rf ~/.agents/skills
 ln -s ~/dotfiles/.agents/skills ~/.agents/skills
+
+echo ".------------------------------------------------."
+echo "|              Config hermes                      |"
+echo "'------------------------------------------------'"
+# hermes agent skills live in ~/.hermes/skills; link per-skill from
+# the shared content home.
+mkdir -p ~/.hermes/skills
+ln -sfn ~/dotfiles/.agents/skills/searching-with-agy ~/.hermes/skills/searching-with-agy

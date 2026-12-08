@@ -82,6 +82,13 @@
       }
     }
   },
+  "compaction": {
+    "auto": true,
+    "buffer": 5000,
+    "keep": {
+      "tokens": 600000
+    }
+  },
   "model": "netgate/glm-5.3-flash",
   "websearch": {
     "provider": "random"
