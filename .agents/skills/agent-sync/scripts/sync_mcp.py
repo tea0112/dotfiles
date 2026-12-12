@@ -590,7 +590,7 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("github_token", re.compile(r"gh[posur]_[A-Za-z0-9]{20,}")),
     ("github_pat_token", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
     ("openai_key", re.compile(r"sk-[A-Za-z0-9_-]{20,}")),
-    ("anthropic_key", re.compile(r"sk-ant-")),
+    ("anthropic_key", re.compile(r"sk-ant-")),  # SECRETSCAN-FIXTURE (định nghĩa pattern tự trúng)
     ("slack_token", re.compile(r"xox[bpars]-")),
     ("aws_key", re.compile(r"AKIA[0-9A-Z]{16}")),
     ("google_api_key", re.compile(r"AIza[0-9A-Za-z_-]{35}")),
@@ -612,10 +612,18 @@ class SecretHit:
     excerpt: str      # tối đa 80 ký tự — không in full match để tránh log secret
 
 
+# Dòng chứa marker này bị scanner bỏ qua — chỉ dùng cho fixture GIẢ trong
+# test (chuỗi cố tình giống key để bắt regex). Không phải lỗ hổng bảo mật
+# cho dữ liệu thật: file config MCP không bao giờ mang marker này.
+SECRETSCAN_FIXTURE_MARKER = "SECRETSCAN-FIXTURE"
+
+
 def scan_secrets(text: str) -> list[SecretHit]:
     """Quét từng dòng của `text`, trả về mọi match của mọi pattern."""
     hits: list[SecretHit] = []
     for line_no, line in enumerate(text.splitlines(), start=1):
+        if SECRETSCAN_FIXTURE_MARKER in line:
+            continue
         stripped = line.strip()[:80]
         for name, rx in SECRET_PATTERNS:
             if rx.search(line):

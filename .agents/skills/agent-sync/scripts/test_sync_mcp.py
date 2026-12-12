@@ -625,8 +625,9 @@ class TestDoctor(TempHomeTest):
 # trade-off đã chấp nhận trong spec; đây không phải secret thật.
 # ---------------------------------------------------------------------------
 
-FAKE_GHP = "ghp_" + "A" * 32      # khớp pattern github_token
-FAKE_JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV"
+# SECRETSCAN-FIXTURE: 2 dòng dưới cố tình giống key để bắt regex — giả.
+FAKE_GHP = "ghp_" + "A" * 32      # SECRETSCAN-FIXTURE github_token
+FAKE_JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV"  # SECRETSCAN-FIXTURE
 
 # Placeholder an toàn: KHÔNG được khớp pattern nào. Tên biến phải ngoài
 # keyword list (api_key/secret/token/...) vì class giá trị của pattern
@@ -642,15 +643,15 @@ class TestScanSecrets(unittest.TestCase):
             ("jwt", FAKE_JWT),
             ("github_token", FAKE_GHP),
             ("github_pat_token", "github_pat_" + "a" * 22),
-            ("anthropic_key", "sk-ant-api03-xyz"),
+            ("anthropic_key", "sk-ant-api03-xyz"),  # SECRETSCAN-FIXTURE
             ("openai_key", "sk-" + "b" * 24),
-            ("slack_token", "xoxb-123-456-abcdef"),
-            ("aws_key", "AKIAIOSFODNN7EXAMPLE"),
+            ("slack_token", "xoxb-123-456-abcdef"),  # SECRETSCAN-FIXTURE
+            ("aws_key", "AKIAIOSFODNN7EXAMPLE"),  # SECRETSCAN-FIXTURE
             ("google_api_key", "AIza" + "a" * 35),
-            ("pem_private_key", "-----BEGIN RSA PRIVATE KEY-----"),
+            ("pem_private_key", "-----BEGIN RSA PRIVATE KEY-----"),  # SECRETSCAN-FIXTURE
             ("bearer", "Authorization: Bearer " + "c" * 24),
-            ("secret_assignment", 'secret = "abcdefghijklmnop"'),
-            ("secret_assignment", 'api_key = "ab_cd-ef_gh-ij_kl"'),
+            ("secret_assignment", 'secret = "abcdefghijklmnop"'),  # SECRETSCAN-FIXTURE
+            ("secret_assignment", 'api_key = "ab_cd-ef_gh-ij_kl"'),  # SECRETSCAN-FIXTURE
         ]
         for name, text in samples:
             hits = sm.scan_secrets(text)
@@ -681,6 +682,12 @@ class TestScanSecrets(unittest.TestCase):
         self.assertEqual(sm.scan_secrets(""), [])
         hits = sm.scan_secrets("ok\n\nsecret = abcdefghijklmnop\nok\n")
         self.assertEqual([h.line_no for h in hits], [3])
+
+    def test_fixture_marker_skips_line(self):
+        text = ('api_key = "ab_cd-ef_gh-ij_kl_mn"  # SECRETSCAN-FIXTURE\n'
+                'api_key = "ab_cd-ef_gh-ij_kl_mn"\n')  # SECRETSCAN-FIXTURE (string literal ở dòng trên)
+        hits = sm.scan_secrets(text)
+        self.assertEqual([h.line_no for h in hits], [2])
 
 
 class TestSecretscanCLI(TempHomeTest):
