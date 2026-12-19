@@ -157,6 +157,12 @@ echo "'------------------------------------------------'"
 mkdir -p ~/.omp/agent/managed-skills
 ln -sfn ~/dotfiles/.agents/skills/searching-with-agy ~/.omp/agent/managed-skills/searching-with-agy
 ln -sfn ~/dotfiles/.agents/skills/syncing-skills-to-dotfiles ~/.omp/agent/managed-skills/syncing-skills-to-dotfiles
+ln -sfn ~/dotfiles/.agents/skills/omp-orchestrate-vibe-setup ~/.omp/agent/managed-skills/omp-orchestrate-vibe-setup
+ln -sfn ~/dotfiles/.agents/skills/omp-global-agent-rules ~/.omp/agent/managed-skills/omp-global-agent-rules
+# omp global agent rules: content lives in dotfiles, runtime file is a symlink.
+mkdir -p ~/.omp/agent
+rm -rf ~/.omp/agent/AGENTS.md
+ln -s ~/dotfiles/.omp/agent/AGENTS.md ~/.omp/agent/AGENTS.md
 
 echo ".------------------------------------------------."
 echo "|              Global agent skills                |"
