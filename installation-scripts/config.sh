@@ -157,6 +157,9 @@ echo "'------------------------------------------------'"
 mkdir -p ~/.omp/agent/managed-skills
 ln -sfn ~/dotfiles/.agents/skills/searching-with-agy ~/.omp/agent/managed-skills/searching-with-agy
 ln -sfn ~/dotfiles/.agents/skills/syncing-skills-to-dotfiles ~/.omp/agent/managed-skills/syncing-skills-to-dotfiles
+ln -sfn ~/dotfiles/.agents/skills/explain ~/.omp/agent/managed-skills/explain
+mkdir -p ~/.omp/agent/prompts
+ln -sfn ~/dotfiles/.omp/agent/prompts/explain.md ~/.omp/agent/prompts/explain.md
 
 echo ".------------------------------------------------."
 echo "|              Global agent skills                |"
