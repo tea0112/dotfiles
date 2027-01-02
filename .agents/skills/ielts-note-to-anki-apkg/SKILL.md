@@ -39,6 +39,7 @@ User's rules note: `~/Documents/Theo/Self-improvement/Quy tắc làm flashcard �
 4. Khung từ vựng (`vocab`, Cloze) — reusable frames in verbatim essay sentences; hint gives the VN meaning only (never the answer's IPA); overlapping cloze on the same sentence with different angles is valid (Woźniak #10).
 5. Chiến lược (`strategy`) — 4 parts as separate task cards; grouping cards; crossing-point why.
 6. Đọc số liệu (`data`) — front = chart `<img>` + single milestone; back = number + verbatim sentence + use().
+   - Trend-shape vocab cards (surge/rise/drop/dip/remain unchanged/dip-noun/dramatic rise) get the relevant chart on the BACK under a "Biểu đồ:" label (Woźniak #6) — never on the front; connector/frame cards get no image.
 7. Nâng cấp Band 8 (`band-8`) — 1 rule card + one card per transform pair + application cards (rewrite full sentences; front length justified by the source sentence).
 8. Công thức viết (`recipe`) — chain() cloze over sentence-assembly pieces.
 9. Thử thách (`challenge`) — 4 per-section production cards only (front = prompt/chart, back = that section's model text only). No mock card.
