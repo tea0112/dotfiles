@@ -1,12 +1,17 @@
 ---
 name: gemini-learning-mode
-description: Use when the user wants to use or control Gemini web's Learning mode (LearnLM / "Học tập" chip, menu item "Học có hướng dẫn") on gemini.google.com, wants Socratic tutoring behavior, practice quizzes, or to verify/observe how this mode differs from normal Gemini chat.
+description: Use ONLY when the task requires actually driving Gemini web's Learning mode ("Học tập" chip / menu item "Học có hướng dẫn") through a real browser (chrome-devtools MCP) — toggling the mode on/off on the user's behalf, sending prompts in the mode, or interacting with the quiz widget. Knowledge questions about the mode (how it behaves, what it can/can't do) are answered from this skill's docs alone — do NOT open a browser.
 ---
 
 # Gemini Learning mode (chế độ "Học tập")
 
 ## Overview
-Chế độ dạy học Socratic của Gemini web, bật qua menu "+" → "Các công cụ khác" → "Học có hướng dẫn"; hành vi trả lời thay đổi theo lĩnh vực và luôn kết bằng câu hỏi/bài tập cho người học. Endpoint: `gemini.google.com/app?hl=vi&pli=1` (gemini.com là sàn crypto, KHÔNG phải Google Gemini).
+Chế độ dạy học Socratic của Gemini web, bật qua menu "+" → "Công cụ khác" (tùy session có thể là "Các công cụ khác") → "Học có hướng dẫn"; hành vi trả lời thay đổi theo lĩnh vực và luôn kết bằng câu hỏi/bài tập cho người học. Endpoint: `gemini.google.com/app?hl=vi&pli=1` hoặc `/u/1/app` khi user chỉ đích danh account thứ 2 (gemini.com là sàn crypto, KHÔNG phải Google Gemini).
+
+## Khi nào KHÔNG mở browser
+- **Câu hỏi tri thức về mode** (biểu hành vi theo môn, bật/tắt ở đâu, quiz hoạt động ra sao, setting nào có/không có...) → trả lời trực tiếp từ tài liệu này + `observation-notes.md`. Zero browser call.
+- Chỉ mở/tương tác browser khi task cần **thao tác thật**: bật/tắt mode hộ user, gửi prompt trong mode, làm quiz, hoặc verify lại sau khi UI Google đổi.
+- Khi lái browser: **reuse tab/instance Chrome có sẵn ở CDP** — KHÔNG mở instance/window mới (`--new-window`, relaunch) và KHÔNG `close_page` tab Gemini đang dùng. Click/fill theo uid fail vì occluded → dùng `evaluate_script`/DOM click, hoặc xin user đưa window lên trước. Chỉ được phép bật Chrome (qua `launch-chrome-profile1.sh`) khi `curl http://127.0.0.1:9222/json/version` chứng minh CDP chết — đó là lần duy nhất.
 
 ## Quick reference
 
@@ -24,20 +29,26 @@ Chế độ dạy học Socratic của Gemini web, bật qua menu "+" → "Các 
 - **Kích hoạt**: "+" → "Các công cụ khác" → "Học có hướng dẫn". Verify: chip "Học tập" + placeholder mới xuất hiện.
 - **State per-conversation**: refresh giữ chip trong conversation đó; chat mới thì tắt. Tắt giữa chừng (click chip) không mất nội dung cũ.
 - **Vật lý/khái niệm**: giải thích trực tiếp (mục đánh số, ảnh AI, công thức Unicode math), cuối turn hỏi kiểm tra + đề nghị "📝⚡ Làm trắc nghiệm 4 câu..." kèm nút "Có".
+- **Lịch sử (round 3, account /u/1)**: giải trực tiếp như vật lý (heading h3 nhóm nguyên nhân, bullet), câu hỏi so-sánh Socratic cuối turn; quiz offer/nút "Có" KHÔNG phải mặc định mọi môn.
+- **Lập trình ("Dạy mình đệ quy trong Python")**: KHÔNG có code block hoàn chỉnh (DOM: 0 `<pre>`, chỉ inline `<code>`); định nghĩa + hai khái niệm cốt lõi (base case/recursive step) + bài toán bắt TỰ VIẾT code ("bạn chọn base case là gì..."); có thể kèm ảnh nhúng (sơ đồ call stack). Socratic, không giải hộ.
+- **Context retention (round 3)**: sau ≥3 lượt, "Kiểm tra lại phần mình vừa học" → sinh bộ câu hỏi đúng mạch gần nhất, thậm chí chủ động loại trừ chủ đề xa hơn ("bỏ qua phần đệ quy Python để giữ trọng tâm").
+- **Đổi model giữa chừng (round 3)**: chip "Học tập" + placeholder học GIỮ NGUYÊN khi đổi model (mode là property của conversation). Model list (account Pro): Tự động / Trợ giúp hằng ngày Helium / Phân tích sâu hơn Neon / Lập trình và xử lý công việc phức tạp Carbon — Carbon khóa kể cả Pro (dialog nâng cấp). LƯU Ý: model "Phân tích sâu hơn Neon" trả lời degenerate/refuse vô nghĩa trong conversation đang bật mode; quay về "Tự động" là hồi phục ngay.
+- **Per-turn 3-dot "Hiện thêm tuỳ chọn" (turn Gemini, round 3)**: 6 mục — Rẽ nhánh sang cuộc trò chuyện mới / Nghe / Xuất sang Tài liệu / Tạo thư nháp trong Gmail / Báo cáo vấn đề pháp lý / Xem chi tiết về câu trả lời. User turn: chỉ "Sao chép câu lệnh" + "Chỉnh sửa câu lệnh", không có 3-dot.
+- **Submit chết theo session/account, không phải theo tính năng**: ở account /u/1 (round 3) type_text + Enter submit ngay lần đầu, uid-click sống hoàn toàn — variant degraded của round 2 KHÔNG tái hiện. Khi submit chết, thử chuyển sang tab/conversation khác trên instance CÓ SẴN trước; vẫn chết thì ghi bằng chứng rồi bỏ, KHÔNG spawn window/instance mới.
 - **Toán (giải bài)**: thuần Socratic — không giải hộ; hỏi cách tiếp cận + bước đầu tiên; nút "Có" → hint scaffolded, vẫn hỏi tiếp.
 - **Ngôn ngữ (từ vựng)**: trả lời bằng bảng (Từ vựng | Phiên âm | Nghĩa | Cách dùng) + bài tập thực hành + nút "Có".
 - **Trả lời đúng**: khen + xác nhận bằng công thức + hỏi tiếp. **Trả lời sai**: không đưa đáp án; tách giả định sai, gợi ý cảm tính, bắt người học tự chỉ chỗ sửa.
 - **Quiz native widget**: header "Câu hỏi N/4", "Hiện gợi ý" (popover hint, không lộ đáp án), "Chia sẻ bài kiểm tra", "Toàn màn hình", A–D, "Trước"/"Tiếp theo"/"Gửi". Đúng: tick xanh + "Chính xác!" + giải thích. Sai: ❌ "Your answer" + "Correct answer" + "Chưa đúng lắm." + giải thích ngắn; options khóa sau khi chọn. Kết thúc: điểm %, "Cần xem lại N câu hỏi", "Thử lại", "Bài kiểm tra mới". Kết quả giữ sau refresh.
 - **Độ khó**: không có setting UI; phải xin bằng chat ("báo lại nếu muốn đổi độ khó" — lời quiz nói). Settings của Gemini (12 mục: Hạn mức sử dụng … Nhật ký sử dụng Gemini) không có bất kỳ mục learning/độ tuổi/mức độ nào; tab "HỌC TẬP" trong /labs là Labs experiments, không liên quan.
-- Mỗi turn: thumb tốt/không tốt, "Khôi phục", "Sao chép", 3-dot "Hiện thêm tuỳ chọn". User turn: "Sao chép câu lệnh", "Chỉnh sửa". Menu 3-dot cấp conversation: Chia sẻ / Ghim / Đổi tên / Tải bản PDF xuống / Xuất sang Tài liệu / Xoá.
+- Mỗi turn: thumb tốt/không tốt, "Khôi phục", "Sao chép", 3-dot "Hiện thêm tuỳ chọn". User turn: "Sao chép câu lệnh", "Chỉnh sửa". Menu 3-dot cấp conversation: Chia sẻ / Ghim / Đổi tên / Tải bản PDF xuống / Xuất sang Tài liệu / Xoá. Nhãn biến thể theo session (round 3): "Sao chép câu trả lời", "Sao chép câu lệnh", "Chỉnh sửa câu lệnh".
 
 ## Cạm bẫy
-- Menu "+" đóng/mở kiểu toggle — click trùng lặp làm đóng menu; submenu render trễ ~2.5s; role a11y không ổn định (menuitem/menuitemcheckbox/`<gem-menu-item>`).
+- Menu "+" đóng/mở kiểu toggle — click trùng lặp làm đóng menu; submenu render trễ ~2.5s; role a11y không ổn định (menuitem/menuitemcheckbox/`<gem-menu-item>`). Label mục submenu đổi theo session: "Công cụ khác" hoặc "Các công cụ khác" — khớp một phần là đủ.
 - URL đổi thành `/app/<id>?hl=vi&pli=1`, tiêu đề tab = chủ đề câu hỏi — dùng để nhận diện đúng conversation.
 - Không có nhãn "Học tập" trên từng turn; chỉ chip + placeholder nói mode đang bật.
 - Bấm Enter khi ô nhập rỗng giữa lúc Gemini đang stream có thể làm treo và "mất" khung conversation đó (chat trống sau reload; data vẫn còn — tìm lại qua dialog "Tìm kiếm trong các cuộc trò chuyện", không phải sidebar).
-- UI có nhiều variant: một variant trang chủ hiện suggestions + chip + model picker dưới ô nhập; variant khác ("Chúng ta nên bắt đầu từ đâu nhỉ?") đặt "+" TRÊN ô nhập, ẩn model picker, và có thể không render chip dù mục menu đã checked.
-- Window Chrome bị occluded trên Wayland làm mọi click/fill theo uid fail; mở window mới cùng user-data-dir (`--new-window`) để hồi phục keyboard; clipboard cần `Browser.grantPermissions ["clipboardReadWrite","clipboardSanitizedWrite"]`.
+- UI có nhiều variant: một variant trang chủ hiện suggestions + chip + model picker dưới ô nhập; variant khác ("Chúng ta nên bắt đầu từ đâu nhỉ?") đặt "+" TRÊN ô nhập, ẩn model picker, và có thể không render chip dù mục menu đã checked. Variant degraded có thể theo SESSION/ACCOUNT (round 2 chết hoàn toàn, round 3 trên account /u/1 sống ngay) — không phải trạng thái cố hữu của tính năng.
+- KHI ĐANG LÁI browser rồi mà click/fill theo uid fail hàng loạt (window bị occluded trên Wayland): xử lý tại chỗ bằng `evaluate_script`/DOM click; nếu cần keyboard lại, XIN USER đưa window lên trước — đừng tự mở window mới; clipboard paste cần `Browser.grantPermissions ["clipboardReadWrite","clipboardSanitizedWrite"]` qua raw CDP. (Đây là kỹ thuật cứu tình thế khi đã tương tác thật, KHÔNG phải bước mặc định khi bắt đầu.)
 
 ## Common mistakes
 - Vào gemini.com (crypto exchange) thay vì gemini.google.com.
