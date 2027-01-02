@@ -1,6 +1,6 @@
 ---
 name: ielts-note-to-anki-apkg
-description: "Building a principles-compliant Anki .apkg deck (images bundled, Cloze + Basic, one answer per card, chain-cloze for enumerations, per-section production cards) from an IELTS study note in the vault, via genanki script in ~/Downloads/cam16-t1-anki-build; conventions verified 2027-01-02 over 3 full per-card Mindlet audit rounds (15 defects fixed); card standard is the ACTION, never length — no workflow/practice cards, no exam-visible boilerplate, no A/B fronts converging on another card's answer"
+description: "Building a principles-compliant Anki .apkg deck (images bundled, Cloze + Basic, one answer per card, chain-cloze for enumerations, per-sentence production cards) from an IELTS study note in the vault, via genanki script in ~/Downloads/cam16-t1-anki-build; conventions verified 2027-01-02 over 3 full per-card Mindlet audit rounds plus user GUI feedback (15 defects + 1 restructure fixed); card standard is the ACTION, never length — production backs are ONE sentence, Tái sử dụng lines are fill-in formulas"
 x-omp-provenance:
   generator: manage_skill
   created: 2027-01-02T02:19:45.727Z
@@ -12,7 +12,7 @@ x-omp-provenance:
     - /home/theo/Downloads
 ---
 
-Build a Vietnamese-guided IELTS study note into an Anki deck. Reference implementation: `~/Downloads/cam16-t1-anki-build/build_deck.py` (genanki 0.13.1 in `.venv`, output `~/Downloads/cam16-t1-task1.apkg`, 74 cards over 9 groups for Cambridge 16 Test 1 Task 1; 3-round full per-card Mindlet audit 2027-01-02: 15 defects found and fixed, timed mock card removed by user decision).
+Build a Vietnamese-guided IELTS study note into an Anki deck. Reference implementation: `~/Downloads/cam16-t1-anki-build/build_deck.py` (genanki 0.13.1 in `.venv`, output `~/Downloads/cam16-t1-task1.apkg`, 79 cards over 9 groups for Cambridge 16 Test 1 Task 1; 3-round full per-card Mindlet audit 2027-01-02 (15 defects fixed) plus a GUI-feedback round where the user rejected whole-paragraph production backs).
 
 ## Compliance rules (hard — user audits every deck against their Mindlet rules note)
 User's rules note: `~/Documents/Theo/Self-improvement/Quy tắc làm flashcard — phương pháp Mindlet (2027-01-02).md`. Violations found in review rounds — do NOT repeat:
@@ -31,6 +31,10 @@ User's rules note: `~/Documents/Theo/Self-improvement/Quy tắc làm flashcard �
 - **No out-of-deck references**: fronts or backs must not cite vault sections ("Phụ lục 1" slipped into 7 cards before being caught); inline the content (e.g. "mọi đợt tăng mạnh trên biểu đồ đường" instead of "khung Phụ lục 1").
 - **No cross-card references** on fronts ("như đã học") — embed the actual prompt text + chart images.
 - **No practice/rehearsal cards**: a timed "write the full essay in 20 min" card is a workflow activity, not a flashcard (no recallable answer, fails the one-breath test). Timed full-essay practice lives outside the deck.
+- **Production backs are ONE sentence** (user rejected paragraph backs as "to đùng"): split every multi-sentence section into per-sentence production cards — every sentence of the model essay gets exactly one card (front = chart/prompt + a content cue naming what to write; back = that one sentence). One breath, one answer.
+- **"Tái sử dụng:" lines are fill-in formulas, not trend descriptions**: "xu hướng tăng đều, không vọt lố" teaches nothing actionable — write "[đối tượng] + rose steadily to + [mức] + in + [năm]" so the learner can slot any subject/number into the frame.
+- **Application/transform cards that compose several transforms get a "Cấu trúc:" mapping line** on the back ("was accompanied by = đi kèm — thay whereas; a significant increase ← increased significantly; …") — a rewrite that silently introduces a new frame (was accompanied by) is unlearnable without showing where each piece came from.
+- **Strategy/why cards that discuss a chart get that chart's image on the back** ("Biểu đồ:" label) — a crossing-point or grouping card without its picture forces the learner to reason blind.
 
 ## Deck structure (9 groups, insertion order = study order)
 1. Luật chơi (`rules`) — exam mechanics as separate cards (weights/word-counts/action-of-the-instruction/tone).
@@ -42,7 +46,7 @@ User's rules note: `~/Documents/Theo/Self-improvement/Quy tắc làm flashcard �
    - Trend-shape vocab cards (surge/rise/drop/dip/remain unchanged/dip-noun/dramatic rise) get the relevant chart on the BACK under a "Biểu đồ:" label (Woźniak #6) — never on the front; connector/frame cards get no image.
 7. Nâng cấp Band 8 (`band-8`) — 1 rule card + one card per transform pair + application cards (rewrite full sentences; front length justified by the source sentence).
 8. Công thức viết (`recipe`) — chain() cloze over sentence-assembly pieces.
-9. Thử thách (`challenge`) — 4 per-section production cards only (front = prompt/chart, back = that section's model text only). No mock card.
+9. Thử thách (`challenge`) — per-SENTENCE production cards only: 1 intro + 2 overview + 4 body-1 + 2 body-2 (one per model-essay sentence; front = prompt/chart + content cue, back = that one sentence). No section-paragraph backs, no mock card.
 
 ## Build details
 - genanki: Cloze model needs `model_type=1` (CLOZE); Basic model with `{{Front}}<hr id=answer>{{Back}}`; shared CSS uses `color: inherit` + `.nightMode` override only (light/dark safe).
