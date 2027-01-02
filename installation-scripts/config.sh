@@ -159,7 +159,6 @@ ln -sfn ~/dotfiles/.agents/skills/searching-with-agy ~/.omp/agent/managed-skills
 ln -sfn ~/dotfiles/.agents/skills/syncing-skills-to-dotfiles ~/.omp/agent/managed-skills/syncing-skills-to-dotfiles
 ln -sfn ~/dotfiles/.agents/skills/omp-orchestrate-vibe-setup ~/.omp/agent/managed-skills/omp-orchestrate-vibe-setup
 ln -sfn ~/dotfiles/.agents/skills/omp-global-agent-rules ~/.omp/agent/managed-skills/omp-global-agent-rules
-ln -sfn ~/dotfiles/.agents/skills/gemini-learning-mode ~/.omp/agent/managed-skills/gemini-learning-mode
 ln -sfn ~/dotfiles/.agents/skills/agent-sync ~/.omp/agent/managed-skills/agent-sync
 ln -sfn ~/dotfiles/.agents/skills/converting-pdf-to-markdown ~/.omp/agent/managed-skills/converting-pdf-to-markdown
 ln -sfn ~/dotfiles/.agents/skills/movie-dialogue-decoder ~/.omp/agent/managed-skills/movie-dialogue-decoder
