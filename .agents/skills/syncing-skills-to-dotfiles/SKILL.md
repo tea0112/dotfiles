@@ -43,3 +43,4 @@ Single-source skill sync on this machine: ALL global skill content lives in `~/d
 - Do NOT add skills to `~/dotfiles/my-opencode-skills/` — stale manual copy, nothing references it.
 - The 39 skill copies moved here on 2026-12-03 are unsorted; several duplicate superpowers plugin names — dedupe is future work.
 - `guided-learning` content lives under the `.pi/` tree; `dotfiles/.agents/skills/guided-learning` is a symlink to it.
+- Windows (this workstation): `ln -s` fails ("A required privilege is not held by the client"). For a skill DIR use a junction: `powershell -NoProfile -Command "New-Item -ItemType Junction -Path <runtime> -Target <dotfiles>"`. For a single FILE use a hardlink: `ln <dotfiles-file> <runtime-file>` (same volume, edits reflect both ways). `config.sh` `ln -sfn` lines stay for Linux machines.
