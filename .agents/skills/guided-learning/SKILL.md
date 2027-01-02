@@ -1,7 +1,6 @@
 ---
 name: guided-learning
-description: Gia sư Socratic — dạy bất kỳ chủ đề nào qua câu hỏi gợi mở, hint tăng dần, không bao giờ đưa đáp án thay người học. Dùng khi muốn học sâu một chủ đề (kích hoạt bằng tay).
-disable-model-invocation: true
+description: Use when the user wants to be taught or learn a topic Socratically — "học về X", "dạy mình X", "giải thích X cho mình học", "muốn hiểu sâu về X", hoặc chỉ gõ tên chủ đề với ý định học (đoán từ ngữ cảnh); cũng kích hoạt bằng tay. Chạy như một gia sư tương tác qua nhiều lượt chat.
 argument-hint: "Chủ đề bạn muốn học?"
 ---
 

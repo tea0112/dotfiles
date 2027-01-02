@@ -5,6 +5,8 @@ description: Use ONLY when the task requires actually driving Gemini web's Learn
 
 # Gemini Learning mode (chế độ "Học tập")
 
+> **Cần dạy/học một chủ đề (user gõ "học về X", "dạy mình X", chỉ gõ tên chủ đề muốn học)?** Đó là việc của skill `guided-learning` — KHÔNG phải skill này. Skill này chỉ để lái UI Learning mode trên Gemini web bằng browser thật.
+
 ## Overview
 Chế độ dạy học Socratic của Gemini web, bật qua menu "+" → "Công cụ khác" (tùy session có thể là "Các công cụ khác") → "Học có hướng dẫn"; hành vi trả lời thay đổi theo lĩnh vực và luôn kết bằng câu hỏi/bài tập cho người học. Endpoint: `gemini.google.com/app?hl=vi&pli=1` hoặc `/u/1/app` khi user chỉ đích danh account thứ 2 (gemini.com là sàn crypto, KHÔNG phải Google Gemini).
 
